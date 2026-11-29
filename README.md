@@ -1,9 +1,7 @@
-<p align="center">
-  <img src="static/sic_sunGames/SunGames_Logop.ng" alt="Logo de SunGames S.A de C.V." width="200">
-</p>
-# 📊 Sistema Contable SunGames S.A de C.V.
+![Logo](staticfiles/sic_sunGames/SunGames_Logo.png)
+# Sistema Contable SunGames S.A de C.V.
 
-Sistema de contabilidad general y de costospara una empresa desarrolladora de videojuegos que comercializa sus productos mediante licencias. Desarrollado bajo la normativa contable y mercantil de El Salvador.
+Sistema de contabilidad general y de costos para una empresa desarrolladora de videojuegos que comercializa sus productos mediante licencias. Desarrollado bajo la normativa contable y mercantil de El Salvador.
 
 ---
 

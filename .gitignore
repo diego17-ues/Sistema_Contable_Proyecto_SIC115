@@ -19,7 +19,8 @@ __pycache__/
 *.pyc
 
 # Archivos estáticos recolectados y media subida
-staticfiles/
+staticfiles/*
+!staticfiles/sic_sunGames/SunGames_Logo.png
 media/
 
 # Configuración de editores
