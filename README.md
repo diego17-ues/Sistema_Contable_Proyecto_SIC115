@@ -1,4 +1,7 @@
-![Logo](staticfiles/sic_sunGames/SunGames_Logo.png)
+<p align="center">
+  <img src="app/sistema_contable_sunGames/sic_sunGames/static/sic_sunGames/SunGames_Logo.png" alt="Logo de SunGames S.A de C.V." width="200">
+</p>
+
 # Sistema Contable SunGames S.A de C.V.
 
 Sistema de contabilidad general y de costos para una empresa desarrolladora de videojuegos que comercializa sus productos mediante licencias. Desarrollado bajo la normativa contable y mercantil de El Salvador.
@@ -9,10 +12,11 @@ Sistema de contabilidad general y de costos para una empresa desarrolladora de v
 
 - [Descripción](#-descripción)
 - [Alcance](#-alcance)
-- [Tecnologías](#-tecnologías)
-- [Estructura del proyecto](#-estructura-del-proyecto)
+- [Tecnologías](#️-tecnologías)
+- [Estructura del proyecto](#️-estructura-del-proyecto)
 - [Requisitos previos](#-requisitos-previos)
 - [Instalación](#-instalación)
+- [Simulador de ventas Steam](#simulador-de-ventas-steam)
 - [Pruebas](#-pruebas)
 - [Documentación](#-documentación)
 - [Equipo](#-equipo)
@@ -22,27 +26,29 @@ Sistema de contabilidad general y de costos para una empresa desarrolladora de v
 
 ## 📖 Descripción
 
-**SunGames** es la empresa ficticia que sirve de caso de estudio: desarrolla videojuegos y obtiene sus ingresos principalmente de la **venta de licencias**. El sistema registra las operaciones contables de la empresa, desde el catálogo de cuentas hasta la generación de estados financieros.
+**SunGames** es la empresa ficticia que sirve de caso de estudio: desarrolla videojuegos y obtiene sus ingresos principalmente de la **venta de licencias**. El sistema registra las operaciones contables de la empresa, desde el catálogo de cuentas hasta la generación de estados financieros, e incluye la estimación y el costeo de cada videojuego por orden de trabajo.
 
 ## 🧭 Alcance
 
-| Módulo | Casos de uso | Estado |
-|--------|--------------|--------|
-| Inicio de sesión | CU-01 | En desarrollo |
-| Administración de usuarios | CU-02 | En desarrollo |
-| Auditoría (bitácora) | CU-03 | En desarrollo |
-| Catálogo de cuentas | CU-06 | Pendiente |
-| Libro Mayor y saldos | CU-04, CU-05 | Pendiente |
-| Estados financieros y cierres | CU-07 | Pendiente |
-| Ventas y conciliación | CU-08 | Pendiente |
-| Contabilidad de costos | CU-08.1 | Diferido |
+| Módulo | Casos de uso | App | Estado |
+|--------|--------------|-----|--------|
+| Inicio de sesión | CU-01 | `usuarios` | Implementado |
+| Administración de usuarios | CU-02 | `usuarios` | Implementado |
+| Auditoría (bitácora) con descarga en PDF y Excel | CU-03 | `bitacora` | Implementado |
+| Libro Mayor, saldos y Balance de comprobación | CU-04, CU-05 | `libro_mayor` | Implementado |
+| Catálogo de cuentas | CU-06 | `catalogo` | Implementado |
+| Estados financieros, Hoja de trabajo y cierres | CU-07 | `estados_financieros` | Implementado |
+| Ventas, conciliación y conexión con Steam (simulada) | CU-08 | `ventas`, `simulador_steam` | Implementado |
+| Estimación de videojuegos | CU-08.1 | `estimacion` | Implementado |
+| Contabilidad de costos por orden de trabajo | — | `costos` | Implementado |
 
 **Roles:**
 
-- **Administrador:** administra usuarios, consulta y descarga la auditoría, y gestiona el catálogo de cuentas.
-- **Contador General:** consulta el catálogo, registra movimientos, genera el Libro Mayor, el Balance de comprobación y los estados financieros.
+- **Administrador:** administra usuarios, consulta y descarga la auditoría, y gestiona el catálogo de cuentas. Tiene acceso a los módulos contables, de ventas y de costos, y es el único rol que puede reabrir un período cerrado provisionalmente.
+- **Contador General:** consulta el catálogo, registra movimientos en el Libro Mayor, genera el Balance de comprobación y los estados financieros, contabiliza y concilia ventas, y realiza el cierre provisional.
+- **Contador de Costos:** registra estimaciones, órdenes de trabajo y su hoja de costos, aplica los costos indirectos del período y consulta el rendimiento de los videojuegos.
 
-La contabilidad de costos está diferida hasta definir el método de la empresa.
+Cada rol ve solo las opciones de su menú, y el acceso fuera de rol se bloquea en el servidor. La sesión termina después de 10 minutos sin actividad.
 
 ## ⚙️ Tecnologías
 
@@ -50,27 +56,37 @@ La contabilidad de costos está diferida hasta definir el método de la empresa.
 |------|-----------|
 | Backend | Python 3.12, Django 4.2 |
 | Base de datos | PostgreSQL 18 |
-| Interfaz | Plantillas de Django con HTML y CSS |
+| Interfaz | Plantillas de Django con HTML, CSS y JavaScript sencillo |
+| Reportes | ReportLab (PDF), openpyxl (Excel) |
+| Despliegue | Gunicorn y WhiteNoise, en Railway |
 | Pruebas | Django test framework, con PostgreSQL |
 | Dependencias | pip, `requirements.txt` |
 
 ## 🗂️ Estructura del proyecto
 
 ```text
-├── AGENTS.md            # Reglas de desarrollo, alcance y arquitectura
+├── AGENTS.md                        # Reglas de desarrollo, alcance y arquitectura
 ├── README.md
-├── requirements.txt
-├── .env.example         # Variables de entorno (sin valores reales)
-├── manage.py
-├── docs/                # Especificación de casos de uso
-├── sistema_contable_sunGames/   # Configuración del proyecto
-├── usuarios/            # Inicio de sesión y usuarios (CU-01, CU-02)
-├── bitacora/            # Registro y consulta de auditoría (CU-03)
-├── catalogo/            # Catálogo de cuentas (CU-06)
-└── libro_mayor/         # Movimientos y saldos (CU-04, CU-05)
+├── Modelado de pantallas/           # Prototipo HTML de las pantallas
+└── app/sistema_contable_sunGames/   # Proyecto Django
+    ├── manage.py
+    ├── requirements.txt
+    ├── .env.example                 # Variables de entorno (sin valores reales)
+    ├── docs/                        # Especificación, manual de usuario y diagramas
+    ├── sistema_contable_sunGames/   # Configuración del proyecto
+    ├── sic_sunGames/                # Vistas, plantillas, estáticos y comandos de arranque
+    ├── usuarios/                    # Inicio de sesión y usuarios (CU-01, CU-02)
+    ├── bitacora/                    # Registro, consulta y descarga de auditoría (CU-03)
+    ├── catalogo/                    # Catálogo de cuentas (CU-06)
+    ├── libro_mayor/                 # Movimientos, saldos y Balance de comprobación (CU-04, CU-05)
+    ├── estados_financieros/         # Estados financieros, Hoja de trabajo y cierres (CU-07)
+    ├── ventas/                      # Ventas, contabilización y conciliación (CU-08)
+    ├── simulador_steam/             # Generador de ventas del servicio Steam simulado (CU-08.4)
+    ├── estimacion/                  # Estimación de videojuegos (CU-08.1)
+    └── costos/                      # Órdenes de trabajo, hoja de costos, indirectos y rendimiento
 ```
 
-Cada app sigue la misma arquitectura: vistas, formularios, servicios, repositorios, modelos y pruebas. Las reglas de negocio viven en los servicios, no en las vistas.
+Las apps de dominio siguen la misma arquitectura: formularios, servicios, repositorios, modelos y pruebas, con sus dependencias configuradas en `composition.py`. Las vistas y plantillas de la interfaz están en `sic_sunGames` (las de costos, en `costos`). Las reglas de negocio viven en los servicios, no en las vistas.
 
 ## ✅ Requisitos previos
 
@@ -80,13 +96,19 @@ Cada app sigue la misma arquitectura: vistas, formularios, servicios, repositori
 
 ## 🚀 Instalación
 
-1. Clonar el repositorio y entrar a la carpeta del proyecto.
+1. Clonar el repositorio y entrar a la carpeta del proyecto Django:
+
+   ```powershell
+   cd app\sistema_contable_sunGames
+   ```
+
+   Los comandos siguientes se ejecutan desde esa carpeta.
 
 2. Crear y activar el entorno virtual:
 
    ```powershell
-   py -3.12 -m venv env
-   .\env\Scripts\Activate.ps1
+   py -3.12 -m venv .venv
+   .\.venv\Scripts\Activate.ps1
    ```
 
 3. Instalar las dependencias:
@@ -111,13 +133,15 @@ Cada app sigue la misma arquitectura: vistas, formularios, servicios, repositori
    GRANT ALL ON SCHEMA public TO sic115_user;
    ```
 
-6. Entrar a `app/sistema_contable_sunGames` y crear ahí el archivo `.env`, a partir de `.env.example`. Reemplaza los valores de ejemplo de base de datos, `SECRET_KEY` y tokens por valores propios. El archivo `.env` no se sube al repositorio.
+6. Crear el archivo `.env` a partir de `.env.example`. Reemplaza los valores de ejemplo de base de datos, `SECRET_KEY` y tokens por valores propios. El archivo `.env` no se sube al repositorio.
 
 7. Aplicar las migraciones:
 
    ```powershell
    python manage.py migrate
    ```
+
+   Las migraciones cargan el catálogo de cuentas inicial, el ejercicio contable y los parámetros de estimación y costos.
 
 8. Iniciar la interfaz y el simulador en segundo plano con un comando:
 
@@ -218,7 +242,8 @@ Las pruebas usan PostgreSQL y crean una base temporal, por lo que el usuario de 
 
 - [`Manual de usuario`](app/sistema_contable_sunGames/docs/manual_usuario.md): guía de acceso, roles, contabilidad, ventas, costos y cierres.
 - [`AGENTS.md`](AGENTS.md): reglas de desarrollo, alcance y arquitectura.
-- [`docs/Especificación_de_Casos_de_Uso_-_DCU_Extendido.md`](docs/Especificación_de_Casos_de_Uso_-_DCU_Extendido.md): casos de uso y su alcance.
+- [`Especificación de Casos de Uso - DCU Extendido`](app/sistema_contable_sunGames/docs/Especificación%20de%20Casos%20de%20Uso%20-%20DCU%20Extendido.md): casos de uso y su alcance.
+- [`Diagrama de clases`](app/sistema_contable_sunGames/docs/DIAGRAMA_DE_CLASES.md) y [diagramas de despliegue y paquetes](app/sistema_contable_sunGames/docs/diagramas/) en PlantUML.
 
 ## 👥 Equipo
 
